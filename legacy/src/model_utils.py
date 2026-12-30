@@ -139,9 +139,13 @@ def _setup_vl_splice(pipe, device: str, dtype: torch.dtype):
         z_sd.update(load_file(str(f), device="cpu"))
     z_sd = {k.removeprefix("model."): v for k, v in z_sd.items()}
 
-    result = vl_model.model.language_model.load_state_dict(z_sd, strict=False)
-    del z_sd; gc.collect()
-    print(f"  Spliced: missing={len(result.missing_keys)}, unexpected={len(result.unexpected_keys)}")
+    if not z_sd:
+        raise FileNotFoundError(f"Missing Z-Image encoder shards under {model_dir.resolve()}")
+    # Some causal-LM exports include a tied output head outside the decoder.
+    z_sd.pop("lm_head.weight", None)
+    vl_model.model.language_model.load_state_dict(z_sd, strict=True)
+    del z_sd
+    gc.collect()
 
     vl_model.requires_grad_(False)
     pipe.vl_model = vl_model

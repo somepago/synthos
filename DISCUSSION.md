@@ -897,3 +897,9 @@ If text-before produces visibly different/better results, it means the LLM is ac
 ### Viewer
 
 All experiments viewable in Streamlit: `viz/cond_schedule_viewer.py` (port 8503). Tabs: Cond Schedule, Blend Modes, Variation Strength, Text-Guided Variations, Layer Tap, Layer Tap Blend, Layer Tap Blend (Light), Text-Only (Vision-Aware), Composites, SDEdit Composites, Isolated Blend, Text Before vs After, Layer Tap Text.
+
+## 2026-12-30 · Inference cleanup
+
+The [current CLI](README.md) runs the splice, vision-only token dropout and composite initialization with shared settings. The earlier loader could accept an empty set of language shards with `strict=False`. Both loaders now reject an incomplete splice. The [March snapshot](https://github.com/somepago/synthos/tree/24be5b49388bd5d0018252aefe54bbfddbd39ab5) preserves all original scripts and paths.
+
+The new runner records the actual scheduler values. With Turbo and the last five updates the first sigma is 0.83333. With the last three it is 0.64286. Changing the vision mask and changing the initial noise are separate controls.

@@ -1,34 +1,28 @@
-# Python
-venv/
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 *.egg-info/
-
-# Models & data (large files)
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+build/
+dist/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
 models/
-outputs/
+outputs*/
 archive/
 eval/
 eval_unified/
 eval_obj_stitch/
 blog/
-venv/
-
-# Environment
-.env
-
-# IDE
-.vscode/
-.idea/
-
-# OS
-.DS_Store
-
-# Wandb
 wandb/
-
-# Benchmark / scratch
 benchmark_step.py
-outputs_old/
 run_base_after_turbo.sh

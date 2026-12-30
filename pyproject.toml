@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthos"
+version = "0.2.0"
+description = "Training-free image conditioning and object composition with Z-Image"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.6", "torchvision>=0.21", "accelerate>=1.0", "Pillow>=10.1",
+  "transformers>=5.8,<6", "diffusers>=0.37.1,<0.38", "safetensors>=0.5"
+]
+
+[project.scripts]
+synthos = "synthos.cli:main"
+
+[tool.setuptools]
+packages = ["synthos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
